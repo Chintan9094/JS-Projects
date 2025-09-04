@@ -6,52 +6,51 @@
     <title>Temperature Converter</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #6dd5ed, #2193b0);
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            }
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6dd5ed, #2193b0);
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        }
 
-            .container {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            width: 300px;
-            /* text-align: center; */
-            }
+        .container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        width: 300px;
+        /* text-align: center; */
+        }
 
-            h1 {
-            margin-bottom: 20px;
-            font-size: 24px;
-            color: #2193b0;
-            }
+        h1 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: #2193b0;
+        }
 
-            label {
-            display: block;
-            margin: 10px 0 5px;
-            font-weight: bold;
-            }
+        label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+        }
 
-            input {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-size: 16px;
-            transition: border 0.3s ease;
-            }
+        input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        transition: border 0.3s ease;
+        }
 
-            input:focus {
-            border-color: #2193b0;
-            outline: none;
-            }
-
+        input:focus {
+        border-color: #2193b0;
+        outline: none;
+        }
     </style>
 </head>
 <body>
@@ -87,8 +86,8 @@
     });
 
     fahrenheit.addEventListener("input", () => {
-        const f = parseFloat(fahrenheit.value);
-        
+        let f = parseFloat(fahrenheit.value);
+       
         if (!isNaN(f)) {
             celsius.value = ((f - 32) * 5 / 9).toFixed(2);
             kelvin.value = ((f - 32) * 5 / 9 + 273.15).toFixed(2);
@@ -101,9 +100,9 @@
     kelvin.addEventListener("input", () => {
         const k = parseFloat(kelvin.value);
 
-        if (!isNaN(f)) {
+        if (!isNaN(k)) {
             celsius.value = (k - 273.15).toFixed(2);
-            fahrenheit.value = (9 / 5 * (k - 273.15)).toFixed(2);
+            fahrenheit.value = (9 / 5 * (k - 273.15) + 32).toFixed(2);
         }else{
             celsius.value = "";
             fahrenheit.value = "";
