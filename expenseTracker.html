@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #212121;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    ul li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+      /* display: flex; */
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #4CAF50;
+    }
+
+    ul li span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .list{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .buttons{
+      display: flex;
+      justify-content: end;
+      gap: 5px;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      width: 80px;
+    }
+
+    .update-btn{
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      width: 80px;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+
+    h3 {
+      text-align: center;
+      margin-top: 15px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Expense Tracker</h2>
+    <input type="text" id="desc" placeholder="Enter description">
+    <input type="number" id="amount" placeholder="Enter amount">
+    <button id="add-expense">Add Expense</button>
+
+    <ul id="expense-list"></ul>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+  </div>
+</body>
+<script>
+      const descInput = document.getElementById("desc");
+      const amountInput = document.getElementById("amount");
+      const addBtn = document.getElementById("add-expense");
+      const expenseList = document.getElementById("expense-list");
+      const totalEl = document.getElementById("total");
+
+      let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+      renderExpenses();
+      updateTotal();
+      addBtn.addEventListener("click", function() {
+        const desc = descInput.value.trim();
+        const amount = parseFloat(amountInput.value.trim());
+
+        if (desc !== "" && !isNaN(amount) && amount > 0) {
+          let expense = { desc: desc, amount: amount };
+          expenses.push(expense);
+          localStorage.setItem("expenses", JSON.stringify(expenses));
+          renderExpenses();
+          updateTotal();
+          descInput.value = "";
+          amountInput.value = "";
+        } else {
+          alert("Please enter a valid description and amount.");
+        }
+      });
+      function renderExpenses() {
+        expenseList.innerHTML = "";
+        expenses.forEach((expense, index) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            ${expense.desc} : <div class="list"><span>₹${expense.amount.toFixed(2)}</span>
+            <div class="buttons">
+              <button class="delete-btn" data-index="${index}">Delete</button>
+              <button class="update-btn" data-index="${index}">Update</button>
+            </div>
+            </div>`;
+          expenseList.appendChild(li);
+        });
+
+        document.querySelectorAll(".delete-btn").forEach(btn => {
+          btn.addEventListener("click", function() {
+            const index = this.getAttribute("data-index");
+            expenses.splice(index, 1);
+            localStorage.setItem("expenses", JSON.stringify(expenses));
+            renderExpenses();
+            updateTotal();
+          });
+        });
+
+        document.querySelectorAll(".update-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+              const index = this.getAttribute("data-index");
+              const currentExpense = expenses[index];
+
+              const newDesc = prompt("Enter new description (leave blank to keep current):", currentExpense.desc);
+              const newAmount = prompt("Enter new amount (leave blank to keep current):", currentExpense.amount);
+
+              if (newDesc !== null && newDesc.trim() !== "") {
+                currentExpense.desc = newDesc.trim();
+              }
+
+              if (newAmount !== null && newAmount.trim() !== "") {
+                const amountValue = parseFloat(newAmount);
+                if (!isNaN(amountValue) && amountValue > 0) {
+                  currentExpense.amount = amountValue;
+                } else {
+                  alert("Invalid amount entered. Amount not updated.");
+                }
+              }
+              expenses[index] = currentExpense;
+              localStorage.setItem("expenses", JSON.stringify(expenses));
+              renderExpenses();
+              updateTotal();
+            });
+          });
+      }
+      function updateTotal() {
+        const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+        totalEl.textContent = total.toFixed(2);
+      }
+</script>
+</html>

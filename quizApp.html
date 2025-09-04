@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #212121;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .quiz-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    #answers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-btn {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background: #f9f9f9;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .answer-btn:hover {
+      background: #e0e0e0;
+    }
+
+    #next-btn {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #next-btn:hover {
+      background: #45a049;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+    <div class="quiz-container">
+      <h2 id="question">Start Your Quiz!</h2>
+      <div id="answers"></div>
+      <button id="next-btn">Start</button>
+      <h3 id="result"></h3>
+    </div>
+</body>
+<script>
+    const questions = [
+        {
+            question: "What is the capital of France?",
+            answers: ["Berlin", "Madrid", "Paris", "Lisbon"],
+            correct: 2
+        },
+        {
+            question: "Which planet is known as the Red Planet?",
+            answers: ["Earth", "Mars", "Jupiter", "Saturn"],
+            correct: 1
+        },
+        {
+            question: "What is the largest ocean on Earth?",
+            answers: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+            correct: 3
+        },
+        {
+            question: "Who wrote 'Romeo and Juliet'?",
+            answers: ["Mark Twain", "William Shakespeare", "Charles Dickens", "Jane Austen"],
+            correct: 1
+        },
+        {
+            question: "What is the chemical symbol for water?",
+            answers: ["O2", "H2O", "CO2", "NaCl"],
+            correct: 1
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const nextBtn = document.getElementById("next-btn");
+    const resultEl = document.getElementById("result");
+
+    nextBtn.addEventListener("click", () => {
+        if (nextBtn.textContent === "Start") {
+            nextBtn.textContent = "Next";
+            loadQuestion();
+        } else {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+    });
+
+    function loadQuestion() {
+        const currentQuestion = questions[currentQuestionIndex];
+        questionEl.textContent = currentQuestion.question;
+        answersEl.innerHTML = "";
+        resultEl.textContent = "";
+        nextBtn.disabled = true;
+
+        currentQuestion.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+            button.textContent = answer;
+            button.classList.add("answer-btn");
+            button.addEventListener("click", () => selectAnswer(index));
+            answersEl.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex) {
+        const currentQuestion = questions[currentQuestionIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            score++;
+        }
+        Array.from(answersEl.children).forEach((btn, index) => {
+            btn.disabled = true;
+            if (index === currentQuestion.correct) {
+                btn.style.backgroundColor = "#4CAF50";
+                btn.style.color = "#fff";
+            } else if (index === selectedIndex) {
+                btn.style.backgroundColor = "#f44336";
+                btn.style.color = "#fff";
+            }
+        });
+        nextBtn.disabled = false;
+    }
+
+    function showResult() {
+        questionEl.textContent = "Quiz Completed!";
+        answersEl.innerHTML = "";
+        resultEl.textContent = `Your Score: ${score} out of ${questions.length}`;
+        nextBtn.textContent = "Restart";  
+        nextBtn.disabled = false;
+        currentQuestionIndex = 0;
+        score = 0;
+        nextBtn.addEventListener("click", () => {
+            nextBtn.textContent = "Next";
+            loadQuestion();
+        }, { once: true }); 
+    }
+</script>
+</html>

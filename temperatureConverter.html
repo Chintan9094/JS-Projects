@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            }
+
+            .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            /* text-align: center; */
+            }
+
+            h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #2193b0;
+            }
+
+            label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+            }
+
+            input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+            }
+
+            input:focus {
+            border-color: #2193b0;
+            outline: none;
+            }
+
+    </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Temperature Converter</h1>
+
+    <label for="celsius">Celsius :</label>
+    <input type="number" id="celsius" placeholder="Enter Temperature">
+
+    <label for="fahrenheit">Fahrenheit :</label>
+    <input type="number" id="fahrenheit" placeholder="Enter Fahrenheit">
+
+    <label for="kelvin">Kelvin :</label>
+    <input type="number" id="kelvin" placeholder="Enter Kelvin">
+  </div>
+</body>
+
+<script>
+    const celsius = document.getElementById('celsius');
+    const fahrenheit = document.getElementById('fahrenheit');
+    const kelvin = document.getElementById('kelvin');
+
+    celsius.addEventListener("input", () => {
+        const c = parseFloat(celsius.value);
+
+        if(!isNaN(c)){
+            fahrenheit.value = (c * 9/5 + 32).toFixed(2);
+            kelvin.value = (c + 273.15).toFixed(2);
+        }else{
+            fahrenheit.value = "";
+            kelvin.value = "";
+        }
+    });
+
+    fahrenheit.addEventListener("input", () => {
+        const f = parseFloat(fahrenheit.value);
+        
+        if (!isNaN(f)) {
+            celsius.value = ((f - 32) * 5 / 9).toFixed(2);
+            kelvin.value = ((f - 32) * 5 / 9 + 273.15).toFixed(2);
+        }else{
+            celsius.value = "";
+            kelvin.value = "";
+        }
+    });
+
+    kelvin.addEventListener("input", () => {
+        const k = parseFloat(kelvin.value);
+
+        if (!isNaN(f)) {
+            celsius.value = (k - 273.15).toFixed(2);
+            fahrenheit.value = (9 / 5 * (k - 273.15)).toFixed(2);
+        }else{
+            celsius.value = "";
+            fahrenheit.value = "";
+        }
+    });
+</script>
+</html>

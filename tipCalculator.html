@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f7971e, #ffd200);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        }
+
+        .app {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        text-align: center;
+        }
+
+        h1 {
+        color: #f7971e;
+        margin-bottom: 10px;
+        }
+
+        p {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 20px;
+        }
+
+        .container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        }
+
+        label {
+        font-weight: bold;
+        text-align: left;
+        color: #333;
+        }
+
+        input {
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border 0.3s ease;
+        }
+
+        input:focus {
+        border-color: #f7971e;
+        outline: none;
+        }
+
+        button {
+        padding: 12px;
+        background: #f7971e;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s;
+        }
+
+        button:hover {
+        background: #e68917;
+        transform: scale(1.05);
+        }
+
+        #total {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        display: block;
+        text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>Tip Calculator</h1>
+        <p>Enter the bill amount and tip percentage to calculate the total.</p>
+        <div class="container">
+            <label for="billAmount">Bill Amount:</label>
+            <input type="number" id="billAmount" placeholder="Enter bill amount">
+
+            <label for="tipPercentage">Tip Percentage:</label>
+            <input type="number" id="tipPercentage" placeholder="Enter tip percentage">
+
+            <button id="calculate">Calculate Tip</button>
+            <label for="total" id="total">Total :</label>
+        </div>
+    </div>
+</body>
+
+<script>
+        const billAmount = document.getElementById('billAmount');
+        const tipPercentage = document.getElementById('tipPercentage');
+        const calculate = document.getElementById('calculate');
+        const total = document.getElementById('total');
+
+        calculate.addEventListener("click", () => {
+            const amount = parseFloat(billAmount.value.trim());
+            const percentage = parseFloat(tipPercentage.value.trim());
+            // console.log(Amount, Percentage)
+
+            if (!isNaN(amount) && !isNaN(percentage) && amount > 0 && percentage > 0) {
+                const cal = (amount * percentage) / 100;
+                const totalTip = cal + amount
+                total.innerHTML = `Total : ${totalTip.toFixed(2)}`
+            }else{
+                alert("Please enter a amount and percentage");
+            }
+        });
+</script>
+</html>
